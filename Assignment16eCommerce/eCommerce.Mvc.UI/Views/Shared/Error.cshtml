@@ -1,0 +1,13 @@
+﻿
+
+<h1 class="text-danger">Something went wrong</h1>
+<h2 class="text-danger">An error occurred while processing your request.</h2>
+<a class="btn btn-primary mb-3" asp-controller="Home" asp-action="Index">Return to home</a>
+
+@if (ViewBag.RequestId != null)
+{
+    <p>
+        <strong>Request ID:</strong> <code>@ViewBag.RequestId</code>
+    </p>
+}
+

@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="CategoryCRUDOperations/CategoryCRUDOperations.csproj" />
+  <Project Path="EmployeeCRUDOperations/EmployeeCRUDOperations.csproj" />
+  <Project Path="ProductCRUDOperations/ProductCRUDOperations.csproj" />
+</Solution>

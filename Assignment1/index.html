@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Ember Tiger — Interactive Kinetic Showcase</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Pinned Background Canvas -->
+  <div class="canvas-wrapper">
+    <canvas id="animation-canvas"></canvas>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>Bajaj Tech // Apex Ember</span>
+    </div>
+    <div class="nav-actions">
+      <button id="btn-toggle-ui" class="btn-pill" aria-label="Toggle Story Cards">👁 Focus View</button>
+      <button id="btn-play" class="btn-pill" aria-label="Toggle Auto Stride">▶ Auto Stride</button>
+    </div>
+  </header>
+
+  <!-- Pinned HUD Status -->
+  <aside class="hud" aria-label="Animation HUD">
+    <div id="frame-display" class="frame-counter">01 / 10</div>
+    <div class="progress-track" aria-hidden="true">
+      <div id="progress-fill" class="progress-fill"></div>
+    </div>
+    <div class="scroll-hint">Scroll to Stride &darr;</div>
+  </aside>
+
+  <!-- Scroll Story Container -->
+  <main class="scroll-container">
+
+    <!-- Section 1 -->
+    <section class="story-section align-left">
+      <div class="story-card">
+        <span class="story-tag">Act I &bull; The Awakening</span>
+        <h1 class="story-title">The Ember Prowl</h1>
+        <p class="story-desc">
+          An apex cybernetic predator steps through obsidian shallows. Beneath stark albino stripes, fiery magma channels pulse with raw kinetic energy.
+        </p>
+        <div class="feature-grid">
+          <div class="feature-item">
+            <h4>Thermal Pulse</h4>
+            <p>Veins ignited at 1,420&deg;K illuminating dark liquid mirrors.</p>
+          </div>
+          <div class="feature-item">
+            <h4>Widescreen 16:9</h4>
+            <p>Full 736&times;414 frame rendered seamlessly into the void.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2 -->
+    <section class="story-section align-right">
+      <div class="story-card">
+        <span class="story-tag">Act II &bull; Fluid Stride</span>
+        <h2 class="story-title">Coiled Biomechanics</h2>
+        <p class="story-desc">
+          Weight shifts across water as powerful paws generate subtle ripples. Real-time scroll physics calculate sub-frame alpha crossfades for continuous, buttery-smooth motion.
+        </p>
+        <div class="feature-grid">
+          <div class="feature-item">
+            <h4>Alpha Crossfade</h4>
+            <p>Sub-frame blending eliminating 10-step frame stutter.</p>
+          </div>
+          <div class="feature-item">
+            <h4>Living Embers</h4>
+            <p>Dynamic particle sparks drifting upward from the water.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3 -->
+    <section class="story-section align-left">
+      <div class="story-card">
+        <span class="story-tag">Act III &bull; Primal Focus</span>
+        <h2 class="story-title">Ignited Instinct</h2>
+        <p class="story-desc">
+          The gaze locks forward. Muscles contract in a display of calculated authority, casting luminous orange flares across the glassy surface.
+        </p>
+        <div class="feature-grid">
+          <div class="feature-item">
+            <h4>Zero Latency</h4>
+            <p>DPI-scaled canvas rendering running at native 60 FPS.</p>
+          </div>
+          <div class="feature-item">
+            <h4>No Dependencies</h4>
+            <p>Engineered with vanilla HTML5, CSS3, and JavaScript.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4 -->
+    <section class="story-section align-center">
+      <div class="story-card">
+        <span class="story-tag">Act IV &bull; The Apex</span>
+        <h2 class="story-title">Dominance Realized</h2>
+        <p class="story-desc">
+          The prowl completes its cycle. Unstoppable momentum, digital finesse, and raw elegance forged into an immersive visual experience.
+        </p>
+        <a href="#top" class="cta-button" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+          &uarr; Replay Stride
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer-bar">
+    <p>Bajaj Finance Limited &bull; .NET Technology Training Assignment</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+@using Microsoft.AspNetCore.Identity
+@using eCommerce.Mvc.UI.Data
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="shell-type" content="web_standard" />
+    <title>@ViewData["Title"] - Oxford Shoes</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/shopnext.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/eCommerce.Mvc.UI.styles.css" asp-append-version="true" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="~/js/tailwind-config.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased">
+<header class="fixed top-0 z-50 w-full bg-surface/90 shadow-[0_1px_8px_rgba(0,0,0,0.04)] backdrop-blur-xl">
+    <div class="bg-primary px-3 py-2 text-center text-on-primary">
+        <p class="m-0 font-label-caps text-label-caps">
+            Free delivery on orders over ₹1,000
+        </p>
+    </div>
+
+    <div class="mx-auto flex min-h-20 max-w-7xl flex-wrap items-center justify-between gap-4 px-3 py-3">
+        <a class="font-headline-md text-headline-md font-bold tracking-tight text-on-surface text-decoration-none"
+           asp-area="" asp-controller="Home" asp-action="Index">
+            ShopNext
+        </a>
+
+        <nav class="flex flex-wrap items-center gap-4" aria-label="Main navigation">
+            <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary text-decoration-none"
+               asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+            <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary text-decoration-none"
+               asp-area="Products" asp-controller="Home" asp-action="Index">Products</a>
+            <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary text-decoration-none"
+               asp-area="Categories" asp-controller="Home" asp-action="Index">Categories</a>
+                @if (SignInManager.IsSignedIn(User) && User.IsInRole("Admin"))
+                {
+                    <a class="text-sm text-on-surface-variant hover:text-primary text-decoration-none"
+                       asp-area="Customers" asp-controller="Home" asp-action="Index">Customers</a>
+
+                    <a class="text-sm text-on-surface-variant hover:text-primary text-decoration-none"
+                       asp-area="Categories" asp-controller="Home" asp-action="Index">Register Categories</a>
+                }
+            </nav>
+
+        <div class="d-flex align-items-center">
+            <partial name="_LoginPartial.cshtml" />
+        </div>
+    </div>
+</header>
+    <main class="w-full pt-36 bg-surface min-h-[70vh]">
+        @RenderBody()
+    </main>
+<footer class="mt-space-xl w-full bg-surface-container-low">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-3 py-6 sm:flex-row">
+        <p class="m-0 text-sm text-on-surface-variant">
+            &copy; @DateTime.Now.Year ShopNext
+        </p>
+
+        <nav class="flex items-center gap-4" aria-label="Footer navigation">
+            <a class="text-sm text-on-surface-variant hover:text-primary text-decoration-none"
+               asp-area="Products" asp-controller="Home" asp-action="Index">Products</a>
+            @* <a class="text-sm text-on-surface-variant hover:text-primary text-decoration-none"
+               asp-area="Categories" asp-controller="Home" asp-action="Index">Categories</a> *@
+                
+         </nav>
+    </div>
+</footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/shopnext.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

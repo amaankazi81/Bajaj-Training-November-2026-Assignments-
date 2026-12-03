@@ -1,0 +1,7 @@
+﻿<Products>
+	<Product ProductId="1001" ProductName="Apple 12" Price="80000" Discount="20"/>
+	<Product ProductId="1002" ProductName="IPhone 17" Price="150000" Discount="15"/>
+	<Product ProductId="1003" ProductName="One PLus" Price="40000" Discount="10"/>
+	<Product ProductId="1004" ProductName="Samasung Fold" Price="125000" Discount="25"/>
+	<Product ProductId="1005" ProductName="Samsung S26" Price="150000" Discount="212"/>
+</Products>

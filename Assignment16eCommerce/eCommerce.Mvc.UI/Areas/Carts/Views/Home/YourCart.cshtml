@@ -1,0 +1,220 @@
+﻿@model IEnumerable<YourCartVM>
+@{
+    ViewData["Title"] = "Your Cart";
+    var cartItems = Model?.ToList() ?? new List<YourCartVM>();
+    var cartTotal = cartItems.Sum(item => item.TotalPrice);
+    var totalQuantity = cartItems.Sum(item => item.Quantity);
+}
+
+<section class="container py-4 py-lg-5">
+    <header class="mb-4">
+        <p class="small fw-semibold text-primary text-uppercase mb-2">Your ShopNext bag</p>
+        <h1 class="display-6 fw-bold mb-2">Shopping Cart</h1>
+        <p class="text-secondary mb-0">
+            @totalQuantity @(totalQuantity == 1 ? "item" : "items") in your cart
+        </p>
+    </header>
+
+    @if (cartItems.Count == 0)
+    {
+        <div class="rounded-4 bg-light p-5 text-center shadow-sm">
+            <span class="material-symbols-outlined display-3 text-primary" aria-hidden="true">shopping_bag</span>
+            <h2 class="h4 fw-bold mt-3">Your cart is empty</h2>
+            <p class="text-secondary">Browse our collection and add something you love.</p>
+            <a class="btn btn-primary px-4" asp-area="Products" asp-controller="Home" asp-action="Index">Browse Products</a>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4 align-items-start">
+            <div class="col-12 col-lg-8">
+                <div class="d-flex flex-column gap-3">
+                    @foreach (var item in cartItems)
+                    {
+                        var discountedPrice = item.Price - (item.Price * item.Discount / 100);
+                        var picture = string.IsNullOrWhiteSpace(item.Picture)
+                            ? null
+                            : Url.Content("~/" + item.Picture.TrimStart('~', '/'));
+
+                        <article class="card border-0 rounded-4 shadow-sm">
+                            <div class="card-body p-3 p-md-4">
+                                <div class="row g-3 align-items-center">
+                                    <div class="col-4 col-sm-3 col-md-2">
+                                        @if (picture != null)
+                                        {
+                                            <img src="@picture" class="cart-product-image rounded-3 bg-light" alt="@item.ProductName">
+                                        }
+                                        else
+                                        {
+                                            <div class="cart-product-image rounded-3 bg-light d-flex align-items-center justify-content-center text-secondary" aria-label="No product image available">
+                                                <span class="material-symbols-outlined fs-1" aria-hidden="true">image</span>
+                                            </div>
+                                        }
+                                    </div>
+
+                                    <div class="col-8 col-sm-9 col-md-6">
+                                        <p class="small text-primary text-uppercase fw-semibold mb-1">@item.CategoryName</p>
+                                        <h2 class="h5 fw-bold mb-2">@item.ProductName</h2>
+                                        <div class="d-flex flex-wrap gap-2 align-items-center">
+                                            <span class="badge rounded-pill bg-light text-dark">Size: @item.Size</span>
+                                            <form asp-area="Carts" asp-controller="Home" asp-action="UpdateQuantity" method="post" class="d-flex align-items-center gap-2">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="cartItemId" value="@item.CartItemId" />
+                                                <label class="small mb-0" for="quantity-@item.CartItemId">Qty</label>
+                                                <select class="form-select form-select-sm" id="quantity-@item.CartItemId" name="quantity" aria-label="Quantity for @item.ProductName">
+                                                    @for (var quantity = 1; quantity <= 10; quantity++)
+                                                    {
+                                                        <option value="@quantity" selected="@(quantity == item.Quantity)">@quantity</option>
+                                                    }
+                                                </select>
+                                                <button class="btn btn-sm btn-outline-primary" type="submit">Update</button>
+                                            </form>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-md-4 text-md-end">
+                                        <p class="mb-1">
+                                            <strong class="fs-5">₹@item.TotalPrice.ToString("N2")</strong>
+                                        </p>
+                                        <p class="small text-secondary mb-1">
+                                            ₹@discountedPrice.ToString("N2") each
+                                            @if (item.Discount > 0)
+                                            {
+                                                <span class="badge rounded-pill bg-danger ms-1">@item.Discount% off</span>
+                                            }
+                                        </p>
+                                        @if (item.Discount > 0)
+                                        {
+                                            <del class="small text-secondary">₹@item.Price.ToString("N2") each</del>
+                                        }
+                                        <form asp-area="Carts" asp-controller="Home" asp-action="RemoveItem" method="post" class="mt-2">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="cartItemId" value="@item.CartItemId" />
+                                            <button class="btn btn-sm btn-outline-danger" type="submit">Remove item</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    }
+                </div>
+            </div>
+
+            <aside class="col-12 col-lg-4">
+                <div class="card border-0 rounded-4 bg-light shadow-sm">
+                    <div class="card-body p-4">
+                        <h2 class="h5 fw-bold mb-4">Order Summary</h2>
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="text-secondary">Subtotal (@totalQuantity @(totalQuantity == 1 ? "item" : "items"))</span>
+                            <strong>₹@cartTotal.ToString("N2")</strong>
+                        </div>
+                        <div class="d-flex justify-content-between border-top pt-3 mb-4">
+                            <span class="fw-bold">Total</span>
+                            <strong class="fs-5">₹@cartTotal.ToString("N2")</strong>
+                        </div>
+                        <p class="small text-secondary">Discounts are included in the item prices shown.</p>
+                        <button class="btn btn-success w-100" id="checkout-button" type="button">Checkout with Razorpay</button>
+                        <p class="small text-danger mt-2 mb-0" id="checkout-error" role="alert"></p>
+                        <form id="checkout-token" class="d-none">
+                            @Html.AntiForgeryToken()
+                        </form>
+                        <a class="btn btn-outline-primary w-100 mt-3" asp-area="Products" asp-controller="Home" asp-action="Index">Continue Shopping</a>
+                        <form class="mt-3" asp-area="Carts" asp-controller="Home" asp-action="EmptyCart" method="post" onsubmit="return confirm('Are you sure you want to remove all items from your cart?');">
+                            <button class="btn btn-outline-danger w-100" type="submit">Empty My Cart</button>
+                        </form>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    }
+</section>
+
+@if (cartItems.Count > 0)
+{
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script>
+        const checkoutButton = document.getElementById('checkout-button');
+        const checkoutError = document.getElementById('checkout-error');
+        const antiForgeryToken = document.querySelector('#checkout-token input[name="__RequestVerificationToken"]').value;
+        const createOrderUrl = '@Url.Action("CreateOrder", "Home", new { area = "Carts" })';
+        const verifyPaymentUrl = '@Url.Action("VerifyPayment", "Home", new { area = "Carts" })';
+
+        checkoutButton.addEventListener('click', async () => {
+            checkoutButton.disabled = true;
+            checkoutError.textContent = '';
+            try {
+                const orderResponse = await fetch(createOrderUrl, {
+                    method: 'POST',
+                    headers: { 'RequestVerificationToken': antiForgeryToken }
+                });
+                const order = await orderResponse.json();
+                if (!orderResponse.ok) {
+                    throw new Error(order.error || 'Could not start checkout.');
+                }
+
+                const options = {
+                    key: order.keyId,
+                    amount: order.amount,
+                    currency: order.currency,
+                    name: 'ShopNext',
+                    description: 'Shopping cart payment',
+                    order_id: order.orderId,
+                    modal: {
+                        ondismiss: () => { checkoutButton.disabled = false; }
+                    },
+                    handler: async (payment) => {
+                        try {
+                            const body = new URLSearchParams({
+                            __RequestVerificationToken: antiForgeryToken,
+                            razorpay_order_id: payment.razorpay_order_id,
+                            razorpay_payment_id: payment.razorpay_payment_id,
+                            razorpay_signature: payment.razorpay_signature
+                        });
+                        const verificationResponse = await fetch(verifyPaymentUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                            body
+                        });
+                        const verification = await verificationResponse.json();
+                        if (!verificationResponse.ok) {
+                            throw new Error(verification.error || 'Payment verification failed.');
+                        }
+                                window.location.href = verification.redirectUrl;
+                            } catch (error) {
+                                checkoutError.textContent = error.message || 'Payment verification failed. Please contact support before retrying.';
+                                checkoutButton.disabled = false;
+                            }
+                        },
+                        theme: { color: '#2563eb' }
+                };
+
+                const payment = new Razorpay(options);
+                payment.on('payment.failed', (event) => {
+                    checkoutError.textContent = event.error.description || 'Payment failed. Please try again.';
+                    checkoutButton.disabled = false;
+                });
+                payment.open();
+            } catch (error) {
+                checkoutError.textContent = error.message || 'Checkout failed. Please try again.';
+                checkoutButton.disabled = false;
+            }
+        });
+    </script>
+}
+
+@section Styles {
+    <style>
+        .cart-product-image {
+            display: block;
+            width: 100%;
+            height: 130px;
+            object-fit: cover;
+        }
+
+        @@media (max-width: 575.98px) {
+            .cart-product-image {
+                height: 100px;
+            }
+        }
+    </style>
+}

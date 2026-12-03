@@ -1,0 +1,51 @@
+﻿@model List<Invoice>
+@{
+    ViewData["Title"] = "Invoice List!";
+}
+<h1>Invoice</h1>
+<form asp-controller="Invoice" asp-action="Index" method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <label for="id" class="col-form-label">Search by Invoice ID</label>
+    </div>
+    <div class="col-auto">
+        <input type="number" id="id" name="id" value="@Context.Request.Query["id"]" class="form-control" min="1" placeholder="Enter ID" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Search</button>
+        <a asp-controller="Invoice" asp-action="Index" class="btn btn-secondary">Show all</a>
+    </div>
+</form>
+@if (ViewData["ErrorMessage"] is string errorMessage)
+{
+    <div class="alert alert-info">@errorMessage</div>
+}
+@if (Model.Count > 0)
+{
+    <h1>@ViewData["PageTitle"]</h1>
+    <hr />
+    <table class="table table-hover table-striped">
+        <thead>
+            <tr>
+                <th>Invoice Id</th>
+                <th>Date</th>
+                <th>Order Id</th>
+                <th>Paid</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var invoice in Model)
+            {
+                <tr>
+                    <td>@invoice.InvoiceId</td>
+                    <td>@invoice.InvoiceDate</td>
+                    <td>@invoice.OrderId</td>
+                    <td>@invoice.IsPaid</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <h3>@ViewData["ErrorMessage"]</h3>
+}

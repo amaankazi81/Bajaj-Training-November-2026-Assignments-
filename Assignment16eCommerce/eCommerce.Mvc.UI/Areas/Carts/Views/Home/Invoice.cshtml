@@ -1,0 +1,55 @@
+@model eCommerce.Mvc.UI.Areas.Carts.Models.InvoiceViewModel
+@{
+    ViewData["Title"] = "Invoice";
+}
+
+<section class="container py-4 py-lg-5">
+    <div class="card border-0 rounded-4 shadow-sm mx-auto" style="max-width: 850px;">
+        <div class="card-body p-4 p-md-5">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+                <div>
+                    <p class="small fw-semibold text-success text-uppercase mb-2">Payment successful</p>
+                    <h1 class="h2 fw-bold mb-1">Invoice</h1>
+                    <p class="text-secondary mb-0">Order @Model.OrderId</p>
+                </div>
+                <a class="btn btn-primary" asp-area="Carts" asp-controller="Home" asp-action="DownloadInvoice">Download PDF</a>
+            </div>
+
+            <div class="mb-4 small">
+                <div><strong>Payment ID:</strong> @Model.PaymentId</div>
+                <div><strong>Date:</strong> @Model.PaidAt.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt")</div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Size</th>
+                            <th>Quantity</th>
+                            <th class="text-end">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Items)
+                        {
+                            <tr>
+                                <td>@item.ProductName</td>
+                                <td>@item.Size</td>
+                                <td>@item.Quantity</td>
+                                <td class="text-end">₹@item.TotalPrice.ToString("N2")</td>
+                            </tr>
+                        }
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <th colspan="3" class="text-end">Total paid</th>
+                            <th class="text-end">₹@Model.Total.ToString("N2")</th>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+            <a class="btn btn-outline-primary mt-3" asp-area="Products" asp-controller="Home" asp-action="Index">Continue shopping</a>
+        </div>
+    </div>
+</section>

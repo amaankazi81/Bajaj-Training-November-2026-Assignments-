@@ -1,0 +1,711 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="flex flex-col w-full">
+<!-- Toast Notification Node -->
+<div class="fixed bottom-8 right-8 z-50 transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-space-sm bg-inverse-surface text-inverse-on-surface px-space-md py-space-sm rounded-xl shadow-xl" id="shopnext-toast">
+<span class="material-symbols-outlined text-secondary-container" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold" id="toast-title">Added to Bag</span>
+<span class="font-body-sm text-body-sm opacity-80" id="toast-desc">Item successfully reserved with 0% ShopPay.</span>
+</div>
+</div>
+<!-- Cart Flyout Modal Drawer -->
+<div class="fixed inset-0 bg-inverse-surface/40 backdrop-blur-sm z-50 opacity-0 pointer-events-none transition-opacity duration-300" id="cart-drawer-backdrop">
+<div class="absolute top-0 right-0 h-full w-full max-w-md bg-surface shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col justify-between p-space-lg" id="cart-drawer-panel">
+<div class="flex flex-col space-y-space-md">
+<div class="flex items-center justify-between pb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary">shopping_bag</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Your Bag (<span id="cart-items-count">2</span>)</span>
+</div>
+<button class="p-2 text-on-surface-variant hover:text-on-surface rounded-full hover:bg-surface-container transition-colors" id="close-cart-btn">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Free Shipping Meter -->
+<div class="bg-surface-container-low p-space-sm rounded-xl flex flex-col space-y-space-xs">
+<div class="flex justify-between items-center text-on-surface font-label-md text-label-md">
+<span>Free 2-Day Air Shipping unlocked!</span>
+<span class="text-primary font-bold">100%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full w-full"></div>
+</div>
+</div>
+<!-- Bag Line Items -->
+<div class="space-y-space-sm overflow-y-auto max-h-[46vh] pr-1" id="cart-drawer-items">
+<div class="flex gap-space-sm bg-surface-container-lowest p-space-sm rounded-xl shadow-sm items-center">
+<div class="w-16 h-16 rounded-lg bg-surface-container-low flex-shrink-0 flex items-center justify-center overflow-hidden">
+<span class="material-symbols-outlined text-outline text-3xl">headphones</span>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="font-label-lg text-label-lg text-on-surface truncate">Aura X1 Wireless ANC</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Matte Obsidian • 1x</p>
+<span class="font-label-md text-label-md text-primary font-bold">$349.00</span>
+</div>
+<button class="text-outline hover:text-error transition-colors p-1 remove-cart-item">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+<div class="flex gap-space-sm bg-surface-container-lowest p-space-sm rounded-xl shadow-sm items-center">
+<div class="w-16 h-16 rounded-lg bg-surface-container-low flex-shrink-0 flex items-center justify-center overflow-hidden">
+<span class="material-symbols-outlined text-outline text-3xl">watch</span>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="font-label-lg text-label-lg text-on-surface truncate">Chronos S7 Titanium Edition</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Milanese Slate • 1x</p>
+<span class="font-label-md text-label-md text-primary font-bold">$489.00</span>
+</div>
+<button class="text-outline hover:text-error transition-colors p-1 remove-cart-item">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Drawer Footer -->
+<div class="pt-space-md space-y-space-sm bg-surface">
+<div class="flex justify-between items-center text-on-surface-variant font-body-sm text-body-sm">
+<span>Subtotal</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold" id="drawer-subtotal">$838.00</span>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-xl flex items-center justify-between text-on-surface">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-base">payments</span>
+<span class="font-label-md text-label-md">ShopPay BNPL Installment</span>
+</div>
+<span class="font-label-md text-label-md text-primary font-bold">4x $209.50/mo</span>
+</div>
+<button class="w-full py-3.5 px-space-md rounded-xl bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg font-bold shadow-lg transition-all duration-200 flex items-center justify-center gap-space-xs">
+<span>Proceed to One-Click Checkout</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</button>
+<p class="font-label-caps text-label-caps text-center text-on-surface-variant opacity-75">SOC-2 Type II Certified • 256-Bit Encrypted</p>
+</div>
+</div>
+</div>
+<!-- SECTION 1: HERO SHOWCASE (Bleeds seamlessly behind top space) -->
+<section class="relative w-full -mt-36 pt-40 pb-space-xl overflow-hidden bg-surface-container-lowest">
+<!-- Ambient Neon Blur Accents -->
+<div class="absolute -top-12 -left-16 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute top-1/3 -right-20 w-[420px] h-[420px] bg-secondary-container/20 rounded-full blur-3xl pointer-events-none"></div>
+<div class="max-w-7xl mx-auto px-margin relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center pt- space-md">
+<!-- Hero Copy Details -->
+<div class="lg:col-span-6 flex flex-col space-y-space-md">
+<!-- Live Deal Badge -->
+<div class="inline-flex items-center gap-space-xs bg-surface-container-low px-space-sm py-1.5 rounded-full w-fit shadow-sm">
+<span class="material-symbols-outlined text-tertiary text-sm animate-pulse" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="font-label-caps text-label-caps uppercase text-on-surface font-bold tracking-wider">Drop 094 • Flagship Wave</span>
+<span class="bg-primary text-on-primary font-label-caps text-label-caps px-2 py-0.5 rounded-full font-bold ml-1">0% APR</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface font-extrabold tracking-tight">
+            Elevate Your Everyday.<br/>
+<span class="text-primary bg-clip-text">Premium Tech &amp; Style.</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+            Experience frictionless checkout with ShopPay BNPL. Zero down, split into 4 equal bi-weekly payments. Explore curated flagship acoustic monitors, wearable chronographs, and low-run technical streetwear.
+          </p>
+<!-- Dual Call to Actions -->
+<div class="flex flex-wrap items-center gap-space-md pt-space-xs">
+<a class="px-space-xl py-3.5 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg font-bold shadow-lg hover:shadow-primary/30 transition-all duration-200 flex items-center gap-space-xs group" href="#featured-catalog">
+<span>Shop The Collection</span>
+<span class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+<a class="px-space-lg py-3.5 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface font-label-lg text-label-lg font-semibold shadow-sm transition-all duration-200 flex items-center gap-space-xs" href="#bnpl-calculator">
+<span class="material-symbols-outlined text-primary text-lg">calculate</span>
+<span>Preview BNPL Rates</span>
+</a>
+</div>
+<!-- Micro Proof Stats -->
+<div class="pt-space-md grid grid-cols-3 gap-space-md">
+<div class="flex flex-col">
+<div class="flex items-center text-primary font-bold">
+<span class="font-headline-md text-headline-md">4.96</span>
+<span class="material-symbols-outlined text-sm ml-0.5" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">TrustScore (24k+)</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md text-on-surface font-bold">2.4M</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Orders Fulfilled</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md text-secondary font-bold">0% APR</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Guaranteed BNPL</span>
+</div>
+</div>
+</div>
+<!-- Hero Graphic Showcase (Visual Representation of Reference Image) -->
+<div class="lg:col-span-6 relative">
+<div class="relative w-full rounded-2xl overflow-hidden shadow-2xl bg-surface-container group">
+<img alt="ShopNext Premium Tech Collection featuring Chronos S7 Watch, Aura X1 Studio Headphones, and Vanguard 01 Technical Sneakers" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADVLiWyLXc29U8B3nt7JhHz3sQvNYLVTJQS9vaPQBKP7xlVT3kuyIDLpcDhhpubvqs0gfwm0LkOtQPdM3_z5GEmIGd3QMOzZTUfp-3SDvLJ4pZbIc3xf3HrRmzaiB-aUh8rlP5HbBmDSf_B-S38rF-ylmKht3PsmeIA57G-p4xIEF5dMfUEqD8-hDrpIHW0B_se61WJcLGplOeumTQSbyuyIo-YRieXozzQhAWt6A"/>
+<!-- Floating Glassmorphic Overlay Badges -->
+<div class="absolute top-4 left-4 bg-surface/85 backdrop-blur-md px-space-md py-space-xs rounded-xl shadow-lg flex items-center gap-space-xs text-on-surface">
+<span class="material-symbols-outlined text-primary text-base" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-label-caps text-label-caps font-bold">Split in 4 Payments • 0% Interest</span>
+</div>
+<!-- Flash Countdown Micro-Pill -->
+<div class="absolute bottom-4 right-4 bg-inverse-surface/90 text-inverse-on-surface backdrop-blur-md px-space-md py-space-xs rounded-xl shadow-xl flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-tertiary-container text-base animate-pulse">timer</span>
+<span class="font-label-caps text-label-caps font-bold">FLASH DROP: <span class="font-mono text-tertiary-fixed" id="hero-timer">03:47:19</span></span>
+</div>
+<!-- Interactive Hotspot Preview Chips -->
+<button class="absolute top-[42%] left-[16%] w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-lg hover:scale-125 transition-transform group/spot" type="button">
+<span class="material-symbols-outlined text-xs">add</span>
+<span class="absolute left-8 bg-surface text-on-surface px-2 py-1 rounded text-xs whitespace-nowrap opacity-0 group-hover/spot:opacity-100 transition-opacity font-bold shadow-md">Chronos S7 • $489</span>
+</button>
+<button class="absolute bottom-[30%] left-[48%] w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-lg hover:scale-125 transition-transform group/spot" type="button">
+<span class="material-symbols-outlined text-xs">add</span>
+<span class="absolute -top-7 bg-surface text-on-surface px-2 py-1 rounded text-xs whitespace-nowrap opacity-0 group-hover/spot:opacity-100 transition-opacity font-bold shadow-md">Aura X1 • $349</span>
+</button>
+<button class="absolute top-[38%] right-[16%] w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-lg hover:scale-125 transition-transform group/spot" type="button">
+<span class="material-symbols-outlined text-xs">add</span>
+<span class="absolute right-8 bg-surface text-on-surface px-2 py-1 rounded text-xs whitespace-nowrap opacity-0 group-hover/spot:opacity-100 transition-opacity font-bold shadow-md">Vanguard 01 • $210</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 2: INTERACTIVE "SHOP NOW, PAY LATER" (BNPL) SLIDER CALCULATOR -->
+<section class="w-full py-space-xl bg-surface-container-low relative" id="bnpl-calculator">
+<div class="max-w-7xl mx-auto px-margin">
+<div class="flex flex-col items-center text-center space-y-space-xs max-w-2xl mx-auto mb-space-lg">
+<div class="inline-flex items-center gap-space-xs bg-primary-fixed text-on-primary-fixed px-space-sm py-1 rounded-full">
+<span class="material-symbols-outlined text-sm">credit_score</span>
+<span class="font-label-caps text-label-caps font-bold">Smart Liquidity Simulator</span>
+</div>
+<h2 class="font-headline-xl text-headline-xl text-on-surface font-extrabold tracking-tight">Flexible Ownership with ShopPay BNPL</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Zero hidden fees, zero compound interest, zero penalty shocks. Drag the purchase amount to view instant bi-weekly breakdown.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-center">
+<!-- Interactive Range Slider Box -->
+<div class="lg:col-span-7 bg-surface-container-lowest p-space-lg rounded-2xl shadow-md flex flex-col space-y-space-md">
+<div class="flex justify-between items-end">
+<div>
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider block">Simulated Basket Size</span>
+<span class="font-display-lg text-display-lg text-on-surface font-extrabold tracking-tight" id="slider-val-display">$600</span>
+</div>
+<div class="bg-surface-container px-space-sm py-1 rounded-lg">
+<span class="font-label-md text-label-md text-primary font-bold">0% APR Guaranteed</span>
+</div>
+</div>
+<!-- Slider element -->
+<div class="space-y-space-xs">
+<input class="w-full h-2.5 bg-surface-container rounded-lg appearance-none cursor-pointer accent-primary" id="bnpl-range-input" max="2400" min="100" step="20" type="range" value="600"/>
+<div class="flex justify-between text-on-surface-variant font-label-caps text-label-caps">
+<span>$100 (Min)</span>
+<span>$1,200</span>
+<span>$2,400 (Max Basket)</span>
+</div>
+</div>
+<!-- 4-Installment Visual Schedule Matrix -->
+<div class="pt-space-xs">
+<span class="font-label-md text-label-md text-on-surface font-bold block mb-space-sm">Your 4 Automated Installments (Every 2 Weeks)</span>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-space-xs">
+<div class="bg-surface-container-low p-space-sm rounded-xl flex flex-col text-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Due Today</span>
+<span class="font-headline-sm text-headline-sm font-bold text-primary mt-1 installment-val">$150.00</span>
+<span class="font-label-caps text-label-caps text-secondary font-semibold mt-0.5">Order Ships</span>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-xl flex flex-col text-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant">In 2 Weeks</span>
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface mt-1 installment-val">$150.00</span>
+<span class="font-label-caps text-label-caps text-outline mt-0.5">Auto-Debit</span>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-xl flex flex-col text-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant">In 4 Weeks</span>
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface mt-1 installment-val">$150.00</span>
+<span class="font-label-caps text-label-caps text-outline mt-0.5">Auto-Debit</span>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-xl flex flex-col text-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant">In 6 Weeks</span>
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface mt-1 installment-val">$150.00</span>
+<span class="font-label-caps text-label-caps text-secondary font-semibold mt-0.5">Fully Paid</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Comparison Ledger with Credit Card -->
+<div class="lg:col-span-5 bg-surface-container-lowest p-space-lg rounded-2xl shadow-md flex flex-col space-y-space-md">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary">savings</span>
+<span>Why ShopPay BNPL Beats Credit</span>
+</h3>
+<div class="space-y-space-xs">
+<div class="flex items-center justify-between p-space-sm rounded-xl bg-surface-container-low">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-bold">ShopNext ShopPay (0% APR)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Total Finance Cost</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">$0.00</span>
+</div>
+<div class="flex items-center justify-between p-space-sm rounded-xl bg-error-container/30">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-error font-bold">Typical Credit Card (24.99% APR)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Est. Interest over 6 mos</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-error font-bold" id="card-interest-display">+$82.40</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-space-sm pt-space-xs">
+<div class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-base">check_circle</span>
+<span class="font-label-md text-label-md text-on-surface-variant">No impact to credit score</span>
+</div>
+<div class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-base">check_circle</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Instant 30-sec pre-approval</span>
+</div>
+<div class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-base">check_circle</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Automatic payment alerts</span>
+</div>
+<div class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-base">check_circle</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Cancel/Refund protected</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 3: CURATED CATEGORY SHOWCASE -->
+<section class="w-full py-space-xl bg-surface">
+<div class="max-w-7xl mx-auto px-margin">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-space-lg">
+<div>
+<span class="font-label-caps text-label-caps text-primary uppercase font-bold tracking-wider">Curated Portfolios</span>
+<h2 class="font-headline-xl text-headline-xl text-on-surface font-extrabold tracking-tight mt-1">Engineered Categories</h2>
+</div>
+<a class="font-label-lg text-label-lg text-primary hover:text-primary-container font-bold flex items-center gap-1 transition-colors mt-2 md:mt-0" href="#featured-catalog">
+<span>View Catalog Index</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Category Card 1 -->
+<div class="group relative rounded-2xl bg-surface-container-lowest shadow-sm hover:shadow-xl transition-all duration-300 p-space-md flex flex-col justify-between overflow-hidden cursor-pointer hover:-translate-y-1">
+<div class="flex justify-between items-center z-10">
+<span class="bg-surface-container px-space-xs py-0.5 rounded-full font-label-caps text-label-caps text-on-surface-variant">124 Items</span>
+<span class="material-symbols-outlined text-outline group-hover:text-primary group-hover:translate-x-1 transition-all">north_east</span>
+</div>
+<div class="my-space-md h-44 rounded-xl bg-surface-container-low flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Minimalist studio shot of premium matte-black noise-cancelling over-ear headphones floating against a soft slate tech lighting environment with subtle electric blue rim light, commercial product rendering." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFXk9rOf-W_AF9T2CAuJM8gnpZD9smeyvX2BOAcgiufSTmbL4z6G26O6ACGRJgw8BLjCeE-8mp4Ed-RNR-MpY_nZJqU5ncdhjhd73K83ZkYLDcBcTXs50CcvUE4FtvbSRMkdIDIn6IwomhVtV4YGHwoOSKhX9tbiSzNtEPHNsvo3Bj14QNba-i2ik01uAmn9LgZYmPQxZUbWZ1TidN1FZUd83c-4vAqzf1rTcZdPg"/>
+</div>
+<div class="z-10">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Noise-Cancelling Audio</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">High-res planar magnetic drivers</p>
+</div>
+</div>
+<!-- Category Card 2 -->
+<div class="group relative rounded-2xl bg-surface-container-lowest shadow-sm hover:shadow-xl transition-all duration-300 p-space-md flex flex-col justify-between overflow-hidden cursor-pointer hover:-translate-y-1">
+<div class="flex justify-between items-center z-10">
+<span class="bg-surface-container px-space-xs py-0.5 rounded-full font-label-caps text-label-caps text-on-surface-variant">88 Items</span>
+<span class="material-symbols-outlined text-outline group-hover:text-primary group-hover:translate-x-1 transition-all">north_east</span>
+</div>
+<div class="my-space-md h-44 rounded-xl bg-surface-container-low flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Chic modern titanium smartwatch with glowing neon digital UI face resting on a dark slate circular pedestal, crisp dramatic studio rim lighting, luxury lifestyle technology visual." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD92uPWFXY7GEHZDmQVgzKGaUYRcUt0r3zpiEAMPOTRVFI-z19bg7tVKGPxmnU9pCTPwHAgQhBVaESYo-w5Zq1G76RSsnqMD_JGC9PhuWR536PSb9zkvljD4GDVVxqejV47WP8Hq2Sq0Ge0-kpz9sa29Akxvft4YkbPrapYxyZ4W67DylVWHMVwlUC3KOe2XGr2d5YTfwrhK84YvTu3BjUp-r9p5MynKbJP2p7UqM8"/>
+</div>
+<div class="z-10">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Next-Gen Wearables</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Biometric monitoring &amp; titanium mesh</p>
+</div>
+</div>
+<!-- Category Card 3 -->
+<div class="group relative rounded-2xl bg-surface-container-lowest shadow-sm hover:shadow-xl transition-all duration-300 p-space-md flex flex-col justify-between overflow-hidden cursor-pointer hover:-translate-y-1">
+<div class="flex justify-between items-center z-10">
+<span class="bg-surface-container px-space-xs py-0.5 rounded-full font-label-caps text-label-caps text-on-surface-variant">142 Items</span>
+<span class="material-symbols-outlined text-outline group-hover:text-primary group-hover:translate-x-1 transition-all">north_east</span>
+</div>
+<div class="my-space-md h-44 rounded-xl bg-surface-container-low flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="High-concept futuristic technical white leather sneakers with geometric neon cyan and purple accents angled in mid-air floating pose, studio product photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvBljsqI2lczYH6CSPYb3QbEzNdrin1Is-slZdQi1c14rqivdsrjNcMNeSmP62bpsT8bGW6ylZ2Of8oMZydTwFCp9Ulg6wLm4lPw8ci3Cskv6tdHlqYaTXxKm2bYWJFb00IKpRb3I7BpMuCO-dOvwAevkAcpSKAwYzpWn0_9e57GjhnfL5jYsqPV3xnAc_6uIdeVChlypO7X6pxWDQJ3IkChQNtHctsasJZbzwfpk"/>
+</div>
+<div class="z-10">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Performance Footwear</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Aerodynamic soles &amp; waterproof mesh</p>
+</div>
+</div>
+<!-- Category Card 4 -->
+<div class="group relative rounded-2xl bg-surface-container-lowest shadow-sm hover:shadow-xl transition-all duration-300 p-space-md flex flex-col justify-between overflow-hidden cursor-pointer hover:-translate-y-1">
+<div class="flex justify-between items-center z-10">
+<span class="bg-surface-container px-space-xs py-0.5 rounded-full font-label-caps text-label-caps text-on-surface-variant">64 Items</span>
+<span class="material-symbols-outlined text-outline group-hover:text-primary group-hover:translate-x-1 transition-all">north_east</span>
+</div>
+<div class="my-space-md h-44 rounded-xl bg-surface-container-low flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Ultra-sleek smart living home hub speaker console with luminous circular LED volume halo on a polished architectural desk surface, warm modern interior background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMcoP5FSBQSTjWaXb6sFtJQXh-Xg7o3joDb3uRaLErdEphMMo1O2uIVK5xYerMgVbWyVbPfnBgUvFGREw9SxThEmMVkmE0tMxNzEAUHLmMYL_pPht2uZ3idsK58bvG3A8yaOgSrqI3CEoRpLG3ASXeWq7kkuKp6evixI9qfUgOkeZ6YjeYHH431bwhMgiDBOT1t0rApNop6_F25700CEgt5lRxeqkWdDXm9GuAzJ4"/>
+</div>
+<div class="z-10">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Smart Home Nodes</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Matter-enabled luxury audio &amp; sensors</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 4: FEATURED PRODUCTS GRID WITH INTERACTIVE TABS & QUICK-ADD -->
+<section class="w-full py-space-xl bg-surface-container-low" id="featured-catalog">
+<div class="max-w-7xl mx-auto px-margin">
+<!-- Section Header -->
+<div class="flex flex-col space-y-space-xs mb-space-md">
+<span class="font-label-caps text-label-caps text-primary uppercase font-bold tracking-wider">Direct From The Foundry</span>
+<h2 class="font-headline-xl text-headline-xl text-on-surface font-extrabold tracking-tight">Curated Arrivals &amp; Trending Drops</h2>
+</div>
+<!-- Interactive Filter Tabs -->
+<div class="flex items-center gap-space-xs overflow-x-auto pb-space-sm mb-space-lg" id="product-tab-list">
+<button class="filter-tab px-space-md py-2 rounded-full font-label-md text-label-md bg-primary text-on-primary font-bold shadow-sm transition-all whitespace-nowrap" data-filter="all">🔥 Trending Now</button>
+<button class="filter-tab px-space-md py-2 rounded-full font-label-md text-label-md bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-semibold shadow-sm transition-all whitespace-nowrap" data-filter="audio">🎧 High-Fidelity Audio</button>
+<button class="filter-tab px-space-md py-2 rounded-full font-label-md text-label-md bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-semibold shadow-sm transition-all whitespace-nowrap" data-filter="wearables">⌚ Wearables</button>
+<button class="filter-tab px-space-md py-2 rounded-full font-label-md text-label-md bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-semibold shadow-sm transition-all whitespace-nowrap" data-filter="footwear">👟 Footwear</button>
+<button class="filter-tab px-space-md py-2 rounded-full font-label-md text-label-md bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-semibold shadow-sm transition-all whitespace-nowrap" data-filter="sale">⚡ Limited Sale Drops</button>
+</div>
+<!-- Product Card Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md" id="product-card-container">
+<!-- Product 1 (Audio) -->
+<div class="product-item group bg-surface-container-lowest rounded-2xl p-space-md shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between" data-category="audio">
+<div class="relative w-full h-56 rounded-xl bg-surface-container-low overflow-hidden flex items-center justify-center">
+<span class="absolute top-3 left-3 bg-secondary-fixed text-on-secondary-fixed font-label-caps text-label-caps px-2 py-0.5 rounded-full font-bold">New Gen 2</span>
+<button class="wishlist-btn absolute top-3 right-3 w-8 h-8 rounded-full bg-surface/80 backdrop-blur-md flex items-center justify-center text-outline hover:text-tertiary transition-colors shadow-sm" data-id="p1">
+<span class="material-symbols-outlined text-lg">favorite</span>
+</button>
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Studio quality matte black wireless over-ear audiophile headphones with sleek brushed metal swivel hinges, clean minimalist background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjhDm-bAqqA3LcLIQuwtYUIQIVpUR5NTmsx72gE63GWbhsHEj2D114v_TT4KgoG58D2F8qLH1Eb_ZAKjML60XCxY9dosPuMAm0IoR8K9AtVOQioc5s_yCAN658GWYZidAtAi_qu4YX9Y9ts5BntgXpFtWERlNlkqsyCNzZid7CvEaH8UAB5uUnSOQsF-tpnVh-VhAVu6JPzUGZQp1t2pea-r_gLiBzvuZIETUmrTk"/>
+<!-- Quick Add Overlay -->
+<div class="absolute inset-x-3 bottom-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+<button class="quick-add-btn w-full py-2.5 rounded-xl bg-primary text-on-primary font-label-md text-label-md font-bold shadow-lg hover:bg-primary-container flex items-center justify-center gap-space-xs" data-price="349.00" data-title="Aura X1 Wireless ANC">
+<span class="material-symbols-outlined text-base">add_shopping_cart</span>
+<span>Add to Bag</span>
+</button>
+</div>
+</div>
+<div class="pt-space-sm space-y-space-xs flex-1 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-caps text-label-caps mb-1">
+<span class="text-tertiary-container font-bold flex items-center">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="ml-0.5">4.9</span>
+</span>
+<span>(312 reviews)</span>
+<span class="mx-1">•</span>
+<span class="uppercase tracking-wider">Aura Labs</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Aura X1 Studio Monitor</h3>
+</div>
+<!-- Swatches & Pricing -->
+<div class="pt-space-xs space-y-space-xs">
+<div class="flex items-center gap-1.5">
+<button class="w-3.5 h-3.5 rounded-full bg-slate-900 ring-2 ring-primary ring-offset-1"></button>
+<button class="w-3.5 h-3.5 rounded-full bg-slate-400"></button>
+<button class="w-3.5 h-3.5 rounded-full bg-indigo-900"></button>
+</div>
+<div class="flex items-baseline justify-between pt-1">
+<div>
+<span class="font-headline-sm text-headline-sm text-on-surface font-extrabold">$349.00</span>
+<span class="font-body-sm text-body-sm text-outline line-through ml-1.5">$399</span>
+</div>
+</div>
+<div class="bg-surface-container-low px-space-xs py-1 rounded text-primary font-label-caps text-label-caps font-semibold">
+                or 4x <span class="font-bold">$87.25/mo</span> with ShopPay
+              </div>
+</div>
+</div>
+</div>
+<!-- Product 2 (Wearables) -->
+<div class="product-item group bg-surface-container-lowest rounded-2xl p-space-md shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between" data-category="wearables">
+<div class="relative w-full h-56 rounded-xl bg-surface-container-low overflow-hidden flex items-center justify-center">
+<span class="absolute top-3 left-3 bg-tertiary-fixed text-on-tertiary-fixed font-label-caps text-label-caps px-2 py-0.5 rounded-full font-bold">Popular</span>
+<button class="wishlist-btn absolute top-3 right-3 w-8 h-8 rounded-full bg-surface/80 backdrop-blur-md flex items-center justify-center text-outline hover:text-tertiary transition-colors shadow-sm" data-id="p2">
+<span class="material-symbols-outlined text-lg">favorite</span>
+</button>
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="High precision black circular smartwatch with woven mesh strap showcasing high resolution OLED fitness dashboard metrics, studio lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAibB50zpZhwLdrY5L2USlQALO7cDHJmM8wfRIzhGxHnCS-yJhc5McqfJ-oZFf-bDhnSgqMwbYvemQHJ1_twYVnI-0n3AzWIZI8NRr-8XivqJ32r9uPOjEKtc68_HySr_lxVtTvve1x9JZvAcSXcS1ffBcG-j5CEEVZTeaa1LY6BChJcn0z44lQSR4kFseO_WABj0cSd1k71uoXIq3ZTHQCfcs-o2TwqxYYO8aAWHs"/>
+<!-- Quick Add Overlay -->
+<div class="absolute inset-x-3 bottom-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+<button class="quick-add-btn w-full py-2.5 rounded-xl bg-primary text-on-primary font-label-md text-label-md font-bold shadow-lg hover:bg-primary-container flex items-center justify-center gap-space-xs" data-price="489.00" data-title="Chronos S7 Titanium Edition">
+<span class="material-symbols-outlined text-base">add_shopping_cart</span>
+<span>Add to Bag</span>
+</button>
+</div>
+</div>
+<div class="pt-space-sm space-y-space-xs flex-1 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-caps text-label-caps mb-1">
+<span class="text-tertiary-container font-bold flex items-center">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="ml-0.5">5.0</span>
+</span>
+<span>(840 reviews)</span>
+<span class="mx-1">•</span>
+<span class="uppercase tracking-wider">Chronos</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Chronos S7 Chronograph</h3>
+</div>
+<!-- Swatches & Pricing -->
+<div class="pt-space-xs space-y-space-xs">
+<div class="flex items-center gap-1.5">
+<button class="w-3.5 h-3.5 rounded-full bg-zinc-800 ring-2 ring-primary ring-offset-1"></button>
+<button class="w-3.5 h-3.5 rounded-full bg-zinc-300"></button>
+</div>
+<div class="flex items-baseline justify-between pt-1">
+<div>
+<span class="font-headline-sm text-headline-sm text-on-surface font-extrabold">$489.00</span>
+</div>
+</div>
+<div class="bg-surface-container-low px-space-xs py-1 rounded text-primary font-label-caps text-label-caps font-semibold">
+                or 4x <span class="font-bold">$122.25/mo</span> with ShopPay
+              </div>
+</div>
+</div>
+</div>
+<!-- Product 3 (Footwear) -->
+<div class="product-item group bg-surface-container-lowest rounded-2xl p-space-md shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between" data-category="footwear">
+<div class="relative w-full h-56 rounded-xl bg-surface-container-low overflow-hidden flex items-center justify-center">
+<span class="absolute top-3 left-3 bg-surface-container px-2 py-0.5 rounded-full font-label-caps text-label-caps text-on-surface-variant font-bold">Limited 500</span>
+<button class="wishlist-btn absolute top-3 right-3 w-8 h-8 rounded-full bg-surface/80 backdrop-blur-md flex items-center justify-center text-outline hover:text-tertiary transition-colors shadow-sm" data-id="p3">
+<span class="material-symbols-outlined text-lg">favorite</span>
+</button>
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Chic technical low-top lifestyle sneakers in pristine chalk white with deep charcoal leather accents and sculpted dynamic running sole, luxury product shot." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8WcwodxVvWk4JB4SUmxtB-Xs6Ec2vnw86mUkRVKJSgzSC-nBncF_y2y5wbd34KjuEEMOwrIkhguoceepPvMAARd-2dTjsuLi6VHnWhoQe5yQ00jksmqqo-T5qC93gOsO0AY8394N7MEHGP9qDvAcblA6dH8-TYlRrsBdq7NQ83wxw-CKBdfriacqoBCO56vN-tVE7VkyJAZLvQJCMrefCthh68zvgMHH_gRaptSA"/>
+<!-- Quick Add Overlay -->
+<div class="absolute inset-x-3 bottom-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+<button class="quick-add-btn w-full py-2.5 rounded-xl bg-primary text-on-primary font-label-md text-label-md font-bold shadow-lg hover:bg-primary-container flex items-center justify-center gap-space-xs" data-price="210.00" data-title="Vanguard 01 Technical Kicks">
+<span class="material-symbols-outlined text-base">add_shopping_cart</span>
+<span>Add to Bag</span>
+</button>
+</div>
+</div>
+<div class="pt-space-sm space-y-space-xs flex-1 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-caps text-label-caps mb-1">
+<span class="text-tertiary-container font-bold flex items-center">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="ml-0.5">4.8</span>
+</span>
+<span>(194 reviews)</span>
+<span class="mx-1">•</span>
+<span class="uppercase tracking-wider">Vanguard Lab</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Vanguard 01 Low Runner</h3>
+</div>
+<!-- Swatches & Pricing -->
+<div class="pt-space-xs space-y-space-xs">
+<div class="flex items-center gap-1.5">
+<button class="w-3.5 h-3.5 rounded-full bg-white border border-outline ring-2 ring-primary ring-offset-1"></button>
+<button class="w-3.5 h-3.5 rounded-full bg-neutral-900"></button>
+<button class="w-3.5 h-3.5 rounded-full bg-cyan-700"></button>
+</div>
+<div class="flex items-baseline justify-between pt-1">
+<div>
+<span class="font-headline-sm text-headline-sm text-on-surface font-extrabold">$210.00</span>
+</div>
+</div>
+<div class="bg-surface-container-low px-space-xs py-1 rounded text-primary font-label-caps text-label-caps font-semibold">
+                or 4x <span class="font-bold">$52.50/mo</span> with ShopPay
+              </div>
+</div>
+</div>
+</div>
+<!-- Product 4 (Audio / Sale) -->
+<div class="product-item group bg-surface-container-lowest rounded-2xl p-space-md shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between" data-category="audio sale">
+<div class="relative w-full h-56 rounded-xl bg-surface-container-low overflow-hidden flex items-center justify-center">
+<span class="absolute top-3 left-3 bg-tertiary text-on-tertiary font-label-caps text-label-caps px-2 py-0.5 rounded-full font-bold">28% OFF</span>
+<button class="wishlist-btn absolute top-3 right-3 w-8 h-8 rounded-full bg-surface/80 backdrop-blur-md flex items-center justify-center text-outline hover:text-tertiary transition-colors shadow-sm" data-id="p4">
+<span class="material-symbols-outlined text-lg">favorite</span>
+</button>
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="High-end cylindrical anodized aluminum smart wireless desk speaker with illuminated bottom acoustic perimeter ring, modern moody aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtIDILOk0tYE3eYrj4N3IUPIz3BVJQFcpHYNkPky7G2Xs051PbILzLXTNTEio_3ai8XIeWLMJRKr-xEulzN5P1-YQpUW2_5qbwcST3j0_CxJ9kJZk8BJ6BE083ZjSopP8BWyc58geJlGaIhgPEY7Nu6GOJgQcv2bPKiXbuWr1vzzFMxI6Tn-RPESYSA-KPkU1CstjG0BQ5R3l-EGEPMlSQtWQ-pWQStuut35HWTqM"/>
+<!-- Quick Add Overlay -->
+<div class="absolute inset-x-3 bottom-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+<button class="quick-add-btn w-full py-2.5 rounded-xl bg-primary text-on-primary font-label-md text-label-md font-bold shadow-lg hover:bg-primary-container flex items-center justify-center gap-space-xs" data-price="179.00" data-title="Aura Pulse Home Acoustic Node">
+<span class="material-symbols-outlined text-base">add_shopping_cart</span>
+<span>Add to Bag</span>
+</button>
+</div>
+</div>
+<div class="pt-space-sm space-y-space-xs flex-1 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-caps text-label-caps mb-1">
+<span class="text-tertiary-container font-bold flex items-center">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="ml-0.5">4.9</span>
+</span>
+<span>(528 reviews)</span>
+<span class="mx-1">•</span>
+<span class="uppercase tracking-wider">Aura Labs</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Pulse Acoustic Node 360</h3>
+</div>
+<!-- Swatches & Pricing -->
+<div class="pt-space-xs space-y-space-xs">
+<div class="flex items-center gap-1.5">
+<button class="w-3.5 h-3.5 rounded-full bg-slate-800 ring-2 ring-primary ring-offset-1"></button>
+<button class="w-3.5 h-3.5 rounded-full bg-zinc-200"></button>
+</div>
+<div class="flex items-baseline justify-between pt-1">
+<div>
+<span class="font-headline-sm text-headline-sm text-tertiary font-extrabold">$179.00</span>
+<span class="font-body-sm text-body-sm text-outline line-through ml-1.5">$249</span>
+</div>
+</div>
+<div class="bg-surface-container-low px-space-xs py-1 rounded text-primary font-label-caps text-label-caps font-semibold">
+                or 4x <span class="font-bold">$44.75/mo</span> with ShopPay
+              </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 5: PROMOTIONAL SPLIT BANNER ("Smart Living Special Edition") -->
+<section class="w-full py-space-xl bg-surface">
+<div class="max-w-7xl mx-auto px-margin">
+<div class="relative rounded-3xl overflow-hidden bg-inverse-surface text-inverse-on-surface shadow-2xl">
+<div class="grid grid-cols-1 lg:grid-cols-12 items-center">
+<div class="lg:col-span-7 p-space-lg md:p-space-xl space-y-space-md z-10">
+<div class="inline-flex items-center gap-space-xs bg-primary/20 text-inverse-primary px-space-sm py-1 rounded-full font-label-caps text-label-caps font-bold">
+<span class="material-symbols-outlined text-sm">auto_awesome</span>
+<span>SPECIAL RELEASE • SERIES VII</span>
+</div>
+<h2 class="font-display-lg text-display-lg font-extrabold tracking-tight">
+              Spatial Sound. <br/>
+<span class="text-secondary-fixed">Zero Intrusive Clutter.</span>
+</h2>
+<p class="font-body-lg text-body-lg text-inverse-on-surface opacity-80 max-w-lg">
+              Engineered with 64-bit spatial beamforming acoustics and automated BNPL schedule synchronization. Unlock VIP introductory terms with 4 interest-free installments of $74.75.
+            </p>
+<div class="flex flex-wrap items-center gap-space-md pt-space-xs">
+<button class="quick-add-btn px-space-lg py-3 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg font-bold shadow-lg transition-all" data-price="299.00" data-title="Spatial Soundbar Series VII">
+                Claim VIP Drop ($299)
+              </button>
+<div class="flex items-center gap-space-xs text-inverse-on-surface opacity-85 font-label-md text-label-md">
+<span class="material-symbols-outlined text-secondary-fixed">local_shipping</span>
+<span>Immediate Next-Day Dispatch</span>
+</div>
+</div>
+</div>
+<div class="lg:col-span-5 h-80 lg:h-full relative min-h-[380px]">
+<img class="w-full h-full object-cover" data-alt="Ultra luxury futuristic living room with floating charcoal soundbar unit beneath an expansive glass window showing city lights at dusk, moody cinema grading." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVqvvED9T4YaA0nW3dCPwVQ_aWybywTI3lCp2StwwWpmHMKuF1HkJmh8m3g3uQ7wfpJYxDzk9b6sEpzkhdAqQ7SX1KGaRThIkHJoaFfs4nw8b8ghGHFz9L9BQBaVButujjfBxEnFLR3jEKwqXn1L4B3OEcoX6hOO4h8cE_evk8rO6gA34nCYGbiAfXeopAPn8DnhLaAHYlc9xoMw1cqr76gA83nPfNHn3JReY_yfU"/>
+<div class="absolute inset-0 bg-gradient-to-r from-inverse-surface via-transparent to-transparent hidden lg:block"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 6: CUSTOMER REVIEWS & TRUST SIGNALS -->
+<section class="w-full py-space-xl bg-surface-container-lowest">
+<div class="max-w-7xl mx-auto px-margin">
+<div class="text-center max-w-2xl mx-auto mb-space-lg">
+<span class="font-label-caps text-label-caps text-primary uppercase font-bold tracking-wider">Verified Buyer Verification</span>
+<h2 class="font-headline-xl text-headline-xl text-on-surface font-extrabold tracking-tight mt-1">Endorsed by Discerning Creators</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">See why over 2.4 million enterprise professionals and taste-makers choose ShopNext with ShopPay.</p>
+</div>
+<!-- Testimonial Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Review 1 -->
+<div class="bg-surface-container-low p-space-md rounded-2xl flex flex-col justify-between space-y-space-md shadow-sm">
+<div class="space-y-space-xs">
+<div class="flex items-center text-tertiary-container">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface italic">"The ShopPay 4-installment checkout took less than 20 seconds. Zero paperwork, zero friction. The Aura X1 headphones arrived 2 days later in museum-grade packaging."</p>
+</div>
+<div class="flex items-center gap-space-sm pt-space-xs">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center font-bold text-primary font-headline-sm">
+              DR
+            </div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface font-bold">David Richardson</h4>
+<span class="font-label-caps text-label-caps text-secondary font-semibold">Verified Purchaser • Austin, TX</span>
+</div>
+</div>
+</div>
+<!-- Review 2 -->
+<div class="bg-surface-container-low p-space-md rounded-2xl flex flex-col justify-between space-y-space-md shadow-sm">
+<div class="space-y-space-xs">
+<div class="flex items-center text-tertiary-container">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface italic">"Chronos S7 is stunning. I usually hate installment platforms because of sneaky processing fees, but ShopNext was strictly 4 identical payments. Transparent commerce done right."</p>
+</div>
+<div class="flex items-center gap-space-sm pt-space-xs">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center font-bold text-primary font-headline-sm">
+              SL
+            </div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface font-bold">Sophia Lin</h4>
+<span class="font-label-caps text-label-caps text-secondary font-semibold">Verified Purchaser • Seattle, WA</span>
+</div>
+</div>
+</div>
+<!-- Review 3 -->
+<div class="bg-surface-container-low p-space-md rounded-2xl flex flex-col justify-between space-y-space-md shadow-sm">
+<div class="space-y-space-xs">
+<div class="flex items-center text-tertiary-container">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface italic">"The build quality on the Vanguard kicks matches high-end Italian craftsmanship. Returns policy gives peace of mind, but honestly you won't ever want to return these."</p>
+</div>
+<div class="flex items-center gap-space-sm pt-space-xs">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center font-bold text-primary font-headline-sm">
+              MK
+            </div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface font-bold">Marcus Vance</h4>
+<span class="font-label-caps text-label-caps text-secondary font-semibold">Verified Purchaser • New York, NY</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Trust Pillars Row -->
+<div class="mt-space-xl grid grid-cols-2 md:grid-cols-4 gap-space-md pt-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">lock_clock</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface font-bold">256-Bit Encryption</h4>
+<span class="font-body-sm text-body-sm text-on-surface-variant">PCI-DSS Level 1 Safe</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">restart_alt</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface font-bold">30-Day Doorstep Returns</h4>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Instant digital shipping label</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">verified</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface font-bold">100% Authentic Guarantee</h4>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Direct factory serial tracking</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">support_agent</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface font-bold">24/7 Priority Concierge</h4>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Sub-minute human response</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive JavaScript Module -->
+</div>

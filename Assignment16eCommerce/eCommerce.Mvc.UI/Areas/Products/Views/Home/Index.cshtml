@@ -1,0 +1,149 @@
+﻿@model List<Product>
+@{
+    ViewData["Title"] = "Products List";
+    var categoryId = ViewBag.CategoryId as int?;
+}
+
+<section class="w-full max-w-7xl mx-auto px-3 px-md-4 pb-5" id="productsPage" data-category-id="@(categoryId?.ToString() ?? string.Empty)" data-search-url="@Url.Action("SearchProducts", "Home", new { area = "Products" })">
+    <nav class="py-3 text-sm text-on-surface-variant" aria-label="Breadcrumb">
+        <a class="text-on-surface-variant" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+        <span class="mx-2">/</span>
+        <span class="text-on-surface">Products</span>
+    </nav>
+
+    <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4">
+        <div>
+            <span class="badge rounded-pill bg-primary mb-2 px-3 py-2">Featured collection</span>
+            <h1 class="display-6 fw-bold mb-2">@(ViewBag.PageTitle ?? "Discover Our Products")</h1>
+            <p class="text-on-surface-variant mb-0">@(ViewBag.PageDescription ?? "Explore quality products at unbeatable prices.")</p>
+        </div>
+        @if (Model != null)
+        {
+            <span class="text-on-surface-variant fw-semibold" id="productCount">@Model.Count products</span>
+        }
+    </div>
+
+    @if (Model != null && Model.Count > 0)
+    {
+        <div class="row g-3 mb-4">
+            <div class="col-12 col-md-6">
+                <label class="form-label" for="productSearch">Search products</label>
+                <input class="form-control" id="productSearch" type="search" placeholder="Search by name or description" autocomplete="off">
+            </div>
+            <div class="col-12 col-md-6">
+                <label class="form-label" for="shoeTypeFilter">Filter by shoe type</label>
+                <select class="form-select" id="shoeTypeFilter">
+                    <option value="">All shoe types</option>
+                    @foreach (var shoeType in Model.Select(product => product.ShoeType).Where(type => !string.IsNullOrWhiteSpace(type)).Distinct().OrderBy(type => type))
+                    {
+                        <option value="@shoeType">@shoeType</option>
+                    }
+                </select>
+            </div>
+        </div>
+
+        <p id="productStatus" class="alert alert-info d-none" role="status"></p>
+        <div class="row g-4" id="productGridContainer" aria-live="polite"></div>
+        <nav class="d-flex justify-content-center align-items-center gap-3 mt-4" aria-label="Product pages">
+            <button class="btn btn-outline-primary" id="previousPage" type="button">Previous</button>
+            <span id="pageInfo" class="small text-secondary" aria-live="polite"></span>
+            <button class="btn btn-outline-primary" id="nextPage" type="button">Next</button>
+        </nav>
+    }
+    else
+    {
+        <div class="bg-light rounded-4 text-center p-5 shadow-sm">
+            <span class="material-symbols-outlined display-4 text-primary">inventory_2</span>
+            <h1 class="h4 fw-bold mt-3">Sorry! No Products Lists are Available!</h1>
+        </div>
+    }
+</section>
+
+@section Scripts {
+    <script>
+        (() => {
+            const page = document.getElementById('productsPage');
+            const searchInput = document.getElementById('productSearch');
+            if (!searchInput) return;
+
+            const shoeTypeFilter = document.getElementById('shoeTypeFilter');
+            const countLabel = document.getElementById('productCount');
+            const statusMessage = document.getElementById('productStatus');
+            const productGrid = document.getElementById('productGridContainer');
+            const previousButton = document.getElementById('previousPage');
+            const nextButton = document.getElementById('nextPage');
+            const pageInfo = document.getElementById('pageInfo');
+            const categoryId = page.dataset.categoryId;
+            let currentPage = 1;
+            let searchTimer;
+            let activeRequest;
+
+            async function loadProducts() {
+                if (activeRequest) activeRequest.abort();
+                activeRequest = new AbortController();
+                previousButton.disabled = true;
+                nextButton.disabled = true;
+                statusMessage.classList.add('d-none');
+
+                const query = new URLSearchParams({
+                    search: searchInput.value.trim(),
+                    shoeType: shoeTypeFilter.value,
+                    page: currentPage.toString()
+                });
+                if (categoryId) query.set('categoryId', categoryId);
+
+                try {
+                    const response = await fetch(`${page.dataset.searchUrl}?${query}`, {
+                        headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                        signal: activeRequest.signal
+                    });
+                    if (!response.ok) throw new Error('Could not load products. Please try again.');
+
+                    productGrid.innerHTML = await response.text();
+                    const totalCount = Number(response.headers.get('X-Total-Count') || 0);
+                    const totalPages = Number(response.headers.get('X-Total-Pages') || 0);
+                    currentPage = Number(response.headers.get('X-Current-Page') || 1);
+                    countLabel.textContent = `${totalCount} ${totalCount === 1 ? 'product' : 'products'}`;
+                    pageInfo.textContent = totalPages === 0 ? 'Page 0 of 0' : `Page ${currentPage} of ${totalPages}`;
+                    statusMessage.textContent = totalCount === 0 ? 'No products match your search.' : '';
+                    statusMessage.classList.toggle('d-none', totalCount !== 0);
+                    previousButton.disabled = currentPage <= 1 || totalPages === 0;
+                    nextButton.disabled = currentPage >= totalPages || totalPages === 0;
+                } catch (error) {
+                    if (error.name === 'AbortError') return;
+                    statusMessage.textContent = error.message;
+                    statusMessage.classList.remove('d-none');
+                }
+            }
+
+            searchInput.addEventListener('input', () => {
+                currentPage = 1;
+                clearTimeout(searchTimer);
+                searchTimer = setTimeout(loadProducts, 250);
+            });
+            shoeTypeFilter.addEventListener('change', () => {
+                currentPage = 1;
+                loadProducts();
+            });
+            previousButton.addEventListener('click', () => {
+                currentPage--;
+                loadProducts();
+            });
+            nextButton.addEventListener('click', () => {
+                currentPage++;
+                loadProducts();
+            });
+
+            loadProducts();
+        })();
+    </script>
+}
+
+@section Styles {
+    <style>
+        .product-card { transition: transform .2s ease, box-shadow .2s ease; }
+        .product-card:hover { transform: translateY(-4px); box-shadow: 0 1rem 2rem rgba(15, 23, 42, .12) !important; }
+        .product-image { width: 100%; height: 250px; object-fit: cover; }
+        .product-description { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 40px; }
+    </style>
+}

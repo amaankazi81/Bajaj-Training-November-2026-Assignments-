@@ -1,0 +1,15 @@
+@await Html.PartialAsync("_Header")
+@await Html.PartialAsync("_Menu")
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-3">
+            <partial name="_Sidebar" />
+        </div>
+        <div class="col-md-9">
+            <main>
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+</div>
+@await Html.PartialAsync("_Footer")

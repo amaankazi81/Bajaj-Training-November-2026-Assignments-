@@ -1,0 +1,59 @@
+# Visual Studio files
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# .NET build folders
+Bin/
+Obj/
+bin/
+obj/
+Debug/
+debug/
+release/
+Release/
+x64/
+x86/
+artifacts/
+Artifacts/
+
+# Test results
+TestResult*/
+testresult*/
+*.trx
+
+# NuGet packages
+packages/
+*.nupkg
+*.snupkg
+
+# Publish output
+publish/
+Publish/
+
+# Frontend dependencies
+node_modules/
+
+# Frontend build output
+dist/
+build/
+
+# Environment and secret files
+.env
+.env.*
+!.env.example
+secrets/
+*.key
+*.pem
+
+# Local configuration and logs
+*.log
+*.tmp
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+

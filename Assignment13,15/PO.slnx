@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/SRC/">
+    <Project Path="PO.Application/PO.Application.csproj" Id="bda68325-62ad-4e5d-a570-83bdaf0e929b" />
+    <Project Path="PO.DAL/PO.DAL.csproj" />
+    <Project Path="PO.Entities/PO.Entities.csproj" />
+    <Project Path="PO.MVCWeb.UI/PO.MVCWeb.UI.csproj" Id="9872eed6-e6ac-4960-9797-725b6dfdb3d0" />
+    <Project Path="PO.Repository/PO.Repository.csproj" Id="922dd776-b98a-494b-ac3c-a6fcf64b4ee6" />
+    <Project Path="PO.UI/PO.UI.csproj" Id="ec7e877c-9939-470d-88ae-418e62c4075b" />
+  </Folder>
+  <Folder Name="/Test/" />
+</Solution>

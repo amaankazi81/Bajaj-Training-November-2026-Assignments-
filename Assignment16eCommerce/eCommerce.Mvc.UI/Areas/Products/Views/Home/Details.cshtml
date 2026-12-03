@@ -1,0 +1,103 @@
+﻿@model Product
+@{
+    ViewData["Title"] = Model == null ? "Product Details" : "Details - " + Model.ProductName;
+}
+
+@if (Model != null)
+{
+    var salePrice = Model.UnitPrice;
+    var actualPrice = salePrice / 0.80;
+    var savings = actualPrice - salePrice;
+    var picture = string.IsNullOrWhiteSpace(Model.Picture)
+        ? Url.Content("~/images/no-image.png")
+        : Url.Content("~/" + Model.Picture.TrimStart('~', '/'));
+
+    <section class="w-full max-w-7xl mx-auto px-3 px-md-4 pb-5">
+        <nav class="py-3 small text-secondary" aria-label="Breadcrumb">
+            <a class="text-decoration-none text-secondary" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+            <span class="mx-2">/</span>
+            <a class="text-decoration-none text-secondary" asp-area="Products" asp-controller="Home" asp-action="Index">Products</a>
+            <span class="mx-2">/</span>
+            <span class="text-dark">@Model.ProductName</span>
+        </nav>
+
+        <div class="card border-0 rounded-4 shadow-lg overflow-hidden">
+            <div class="row g-0">
+                <div class="col-lg-6 p-3 p-md-4 bg-light">
+                    <div class="position-relative h-100 min-vh-30 d-flex align-items-center justify-content-center rounded-4 overflow-hidden">
+                        <img src="@picture" class="w-100 h-100 detail-image" alt="@Model.ProductName" title="@Model.ProductName">
+                        <span class="position-absolute top-0 start-0 m-3 badge rounded-pill bg-danger px-3 py-2 fs-6">20% OFF</span>
+                        <button type="button" class="position-absolute top-0 end-0 m-3 btn btn-light rounded-circle shadow-sm wishlist-btn" title="Add to wishlist">
+                            <span class="material-symbols-outlined align-middle">favorite</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="card-body p-4 p-md-5">
+                        <span class="badge bg-primary-subtle text-primary mb-3 px-3 py-2">@Model.ShoeType</span>
+                        <h1 class="display-6 fw-bold mb-3">@Model.ProductName</h1>
+
+                        <div class="d-flex align-items-center gap-2 mb-4" aria-label="Rated 4.9 out of 5">
+                            <span class="d-flex text-warning">
+                                @for (var i = 0; i < 5; i++)
+                                {
+                                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                                }
+                            </span>
+                            <strong>4.9</strong>
+                            <span class="text-secondary">(342 reviews)</span>
+                        </div>
+
+                        <div class="rounded-4 bg-light p-4 mb-4">
+                            <div class="d-flex align-items-baseline flex-wrap gap-3">
+                                <span class="display-5 fw-bold text-dark">₹@salePrice.ToString("N2")</span>
+                                <del class="h5 text-secondary mb-0">₹@actualPrice.ToString("N2")</del>
+                                <span class="badge rounded-pill bg-danger px-3 py-2">20% OFF</span>
+                            </div>
+                            <p class="text-success fw-semibold mt-2 mb-0">You save ₹@savings.ToString("N2")</p>
+                            <small class="text-secondary">Inclusive of all taxes</small>
+                        </div>
+
+                        <p class="text-secondary mb-4">@Model.Description</p>
+
+                        <dl class="row border-top pt-3 mb-4">
+                            <dt class="col-sm-5 text-secondary">Made In</dt>
+                            <dd class="col-sm-7 fw-semibold">@Model.MadeIn</dd>
+                            <dt class="col-sm-5 text-secondary">Gender</dt>
+                            <dd class="col-sm-7 fw-semibold">@Model.Gender</dd>
+                            <dt class="col-sm-5 text-secondary">Warranty</dt>
+                            <dd class="col-sm-7 fw-semibold">@Model.WarrantyPeriod</dd>
+                            <dt class="col-sm-5 text-secondary">Availability</dt>
+                            <dd class="col-sm-7 fw-semibold text-success">@Model.Quantity in stock</dd>
+                            <dt class="col-sm-5 text-secondary">Return Policy</dt>
+                            <dd class="col-sm-7 fw-semibold">@Model.ReturnPolicy</dd>
+                        </dl>
+
+                        <div class="d-grid d-sm-flex gap-3">
+                            <a class="btn btn-dark btn-lg px-4" asp-area="Carts" asp-controller="Home" asp-action="AddToCart" asp-route-productId="@Model.ProductId">
+                                <span class="material-symbols-outlined align-middle me-2">shopping_cart</span>Add to Cart
+                            </a>
+                            <a class="btn btn-outline-primary btn-lg px-4" asp-area="Products" asp-controller="Home" asp-action="Index">Back to Products</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    @section Styles {
+        <style>
+            .detail-image { max-height: 620px; object-fit: contain; }
+            .min-vh-30 { min-height: 420px; }
+            @@media (max-width: 576px) { .min-vh-30 { min-height: 300px; } }
+        </style>
+    }
+}
+else
+{
+    <div class="text-center py-5">
+        <h1 class="h3">Product not found</h1>
+        <a class="btn btn-primary mt-3" asp-area="Products" asp-controller="Home" asp-action="Index">Back to Products</a>
+    </div>
+}

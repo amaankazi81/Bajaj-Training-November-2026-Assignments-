@@ -1,0 +1,209 @@
+﻿@model List<Category>
+@{
+    ViewData["Title"] = "Categories";
+    var categoryCount = Model?.Count ?? 0;
+}
+
+<style>
+    .category-index {
+        max-width: 1200px;
+    }
+
+    .category-page-header {
+        background: linear-gradient(135deg, #f5f6ff, #fff);
+        border: 1px solid #e6e8f0;
+        border-radius: 1rem;
+    }
+
+    .category-index .category-table-wrap {
+        overflow: hidden;
+        border: 1px solid #e6e8f0;
+        border-radius: 0.875rem;
+        background: #fff;
+        box-shadow: 0 0.25rem 1rem rgba(23, 31, 56, 0.06);
+    }
+
+    .category-index .category-table {
+        margin-bottom: 0;
+    }
+
+        .category-index .category-table thead th {
+            padding: 1rem;
+            color: #555b70;
+            font-size: 0.75rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .category-index .category-table tbody td {
+            padding: 1rem;
+            vertical-align: middle;
+        }
+
+    .category-index .category-description {
+        min-width: 16rem;
+        max-width: 34rem;
+        white-space: normal;
+    }
+</style>
+
+<div class="category-index container-fluid py-4">
+    <header class="category-page-header p-4 p-md-5 mb-4">
+        <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3">
+            <div>
+                <div class="small text-primary fw-semibold text-uppercase mb-2">Catalog management</div>
+                <h1 class="h2 mb-2">Categories</h1>
+                <p class="text-secondary mb-0">Browse the categories available in the catalog and view their products.</p>
+            </div>
+            <span class="badge rounded-pill text-bg-primary fs-6 px-3 py-2">@categoryCount categories</span>
+        </div>
+    </header>
+
+    @if (Model != null && Model.Count > 0)
+    {
+        <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 mb-3">
+            <div class="flex-grow-1" style="max-width: 28rem;">
+                <label class="form-label small fw-semibold mb-1" for="category-search">Search categories</label>
+                <input class="form-control" id="category-search" type="search" placeholder="Search by ID, name, or description" autocomplete="off" />
+            </div>
+            <span class="small text-secondary" id="category-count">Showing @categoryCount categories</span>
+        </div>
+
+        <div class="category-table-wrap table-responsive">
+            <table class="category-table table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th scope="col">Category ID</th>
+                        <th scope="col">Category</th>
+                        <th scope="col">Description</th>
+                        <th scope="col" class="text-end">Products</th>
+                    </tr>
+                </thead>
+                <tbody id="category-list">
+                    @foreach (var category in Model)
+                    {
+                        <tr class="category-row">
+                            <td><span class="badge text-bg-light border">@category.CategoryId</span></td>
+                            <td class="fw-semibold">@category.CategoryName</td>
+                            <td class="category-description text-secondary">
+                                @(string.IsNullOrWhiteSpace(category.Description) ? "No description provided." : category.Description)
+                            </td>
+                            <td class="text-end">
+                                <a class="btn btn-sm btn-outline-primary" asp-area="Products" asp-controller="Home" asp-action="CatWiseProducts" asp-route-id="@category.CategoryId">
+                                    Show Products <span aria-hidden="true">&rarr;</span>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <div class="d-none p-4 text-center text-secondary" id="category-no-results" role="status">
+                No categories match your search.
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="category-table-wrap p-5 text-center">
+            <h2 class="h4 mb-2">No categories available</h2>
+            <p class="text-secondary mb-0">There are currently no categories to display.</p>
+        </div>
+    }
+</div>
+
+<script>
+    (() => {
+        const searchInput = document.getElementById("category-search");
+        const rows = Array.from(document.querySelectorAll(".category-row"));
+        const countLabel = document.getElementById("category-count");
+        const noResults = document.getElementById("category-no-results");
+
+        if (!searchInput || !countLabel || !noResults) {
+            return;
+        }
+
+        searchInput.addEventListener("input", () => {
+            const query = searchInput.value.trim().toLocaleLowerCase();
+            let visibleCount = 0;
+
+            rows.forEach((row) => {
+                const matches = row.textContent.toLocaleLowerCase().includes(query);
+                row.classList.toggle("d-none", !matches);
+                if (matches) {
+                    visibleCount++;
+                }
+            });
+
+            countLabel.textContent = `Showing ${visibleCount} of ${rows.length} categories`;
+            noResults.classList.toggle("d-none", visibleCount !== 0);
+        });
+    })();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@* @model List<Category>
+@{
+    ViewData["Title"] = "Categories Lists!";
+}
+
+@if (Model != null && Model.Count() > 0)
+{
+    <table class="table table-hover table-striped">
+        <thead>
+            <tr>
+                <th>Category Id</th>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Show Products</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var category in Model)
+            {
+                <tr>
+                    <td>@category.CategoryId</td>
+                    <td>@category.CategoryName</td>
+                    <td>@category.Description</td>
+                    <td>
+                        <a class="btn btn-primary" asp-area="Products" asp-controller="Home" asp-action="CatWiseProducts" asp-route-id="@category.CategoryId">Show Products</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <h1>Sorry! No Categories Lists are Available!</h1>
+} *@

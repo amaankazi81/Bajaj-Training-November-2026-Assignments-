@@ -1,0 +1,55 @@
+@model IEnumerable<Product>
+@foreach (var product in Model)
+{
+    var salePrice = product.UnitPrice;
+    var actualPrice = salePrice / 0.80;
+    var savings = actualPrice - salePrice;
+    var picture = string.IsNullOrWhiteSpace(product.Picture)
+        ? Url.Content("~/images/no-image.png")
+        : Url.Content("~/" + product.Picture.TrimStart('~', '/'));
+
+    <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+        <article class="card h-100 border-0 rounded-4 shadow-sm product-card">
+            <div class="position-relative overflow-hidden rounded-top-4 bg-light">
+                <a asp-area="Products" asp-controller="Home" asp-action="Details" asp-route-id="@product.ProductId">
+                    <img src="@picture" class="card-img-top product-image" alt="@product.ProductName" title="@product.ProductName">
+                </a>
+                <span class="position-absolute top-0 start-0 m-3 badge rounded-pill bg-danger px-3 py-2">20% OFF</span>
+            </div>
+
+            <div class="card-body d-flex flex-column p-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="small text-uppercase text-secondary fw-bold">@product.ShoeType</span>
+                    <span class="d-flex align-items-center gap-1 text-warning fw-semibold" aria-label="Rated 4.9 out of 5">
+                        <span class="material-symbols-outlined small" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="text-dark small">4.9</span>
+                    </span>
+                </div>
+
+                <h2 class="h5 fw-bold mb-2">
+                    <a class="text-decoration-none text-dark" asp-area="Products" asp-controller="Home" asp-action="Details" asp-route-id="@product.ProductId">
+                        @product.ProductName
+                    </a>
+                </h2>
+                <p class="small text-secondary mb-3 product-description">@product.Description</p>
+
+                <div class="mt-auto rounded-3 bg-light p-3">
+                    <div class="d-flex align-items-baseline gap-2 mb-1">
+                        <strong class="h5 mb-0">₹@salePrice.ToString("N2")</strong>
+                        <del class="small text-secondary">₹@actualPrice.ToString("N2")</del>
+                    </div>
+                    <small class="text-success fw-semibold">You save ₹@savings.ToString("N2")</small>
+                </div>
+
+                <div class="d-grid gap-2 mt-3">
+                    <a class="btn btn-primary" asp-area="Products" asp-controller="Home" asp-action="Details" asp-route-id="@product.ProductId">
+                        View Details
+                    </a>
+                    <a class="btn btn-dark" asp-area="Carts" asp-controller="Home" asp-action="AddToCart" asp-route-productId="@product.ProductId">
+                        <span class="material-symbols-outlined align-middle me-1 small">shopping_cart</span>Add to Cart
+                    </a>
+                </div>
+            </div>
+        </article>
+    </div>
+}
